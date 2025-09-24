@@ -79,8 +79,11 @@ def enrich_one_folder(folder_path):
     with open(main_json_path, 'r', encoding='utf-8') as f:
         main_data = json.load(f)
 
+    # 加载指定文件夹中所有扩展名为.json 的文件（排除指定的文件），为每个符合条件的文件创建一个 SourceFile 对象
     source_files = load_all_source_files(folder_path, exclude_file=main_json_name)
+    # 创建源文件索引
     index = build_source_index(source_files)
+    # 丰富每个索引的信息
     traverse_and_enrich(main_data, index)
 
     output_path = os.path.join(folder_path, 'main_enriched.json')

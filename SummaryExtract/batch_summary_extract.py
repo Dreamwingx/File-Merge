@@ -45,16 +45,16 @@ def batch_process_json_dir(base_dir: str):
         output_subfolder_path = os.path.join(summary_dir, subfolder_name)
         os.makedirs(output_subfolder_path, exist_ok=True)
 
-        # 只保留json文件
+        # 筛选当前子文件夹中的所有JSON文件
         json_files = [f for f in os.listdir(subfolder_path) if f.endswith(".json")]
 
-        # 遍历该子文件夹中的json文件，添加进度条
+        # 遍历当前子文件夹中的JSON文件，用tqdm显示单个子文件夹的处理进度
         for file_name in tqdm(json_files, desc=f"处理{subfolder_name}中的文件", leave=False):
             input_json_path = os.path.join(subfolder_path, file_name)
             output_json_path = os.path.join(output_subfolder_path, file_name)
 
             try:
-                processed_json = process_json_and_generate_summaries(input_json_path)
+                processed_json = process_json_and_generate_summaries(input_json_path)   #只分了二三级标题的处理，之后有可能要细分
 
                 if processed_json:
                     with open(output_json_path, "w", encoding="utf-8") as f_out:

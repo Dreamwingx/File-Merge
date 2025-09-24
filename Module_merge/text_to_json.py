@@ -42,8 +42,28 @@ def parse_content(text):
     data = {}
     current_l1 = None
     current_l2 = None
-    
+
+    # 做了修改：交换了m1和m2的位置，先匹配多级标题
     for line in lines:
+
+        m2 = pattern_level2.match(line)
+        if m2:
+            # logging.info(f"m2级标题: {m2}")
+            lvl2_idx = m2.group(1)
+            lvl2_title = m2.group(2).strip()
+            source_str = m2.group(3)
+            sources = []
+            if source_str:
+                sources = re.findall(r'"([^"]+)"', source_str)
+            if current_l1 is not None:
+                data[current_l1]["sub_sections"][lvl2_idx] = {
+                    "title": lvl2_title,
+                    "source": sources,
+                    "content": []
+                }
+                current_l2 = lvl2_idx
+            continue
+
         m1 = pattern_level1.match(line)
         if m1:
             lvl1_idx = m1.group(1)
@@ -59,23 +79,6 @@ def parse_content(text):
             }
             current_l1 = lvl1_idx
             current_l2 = None
-            continue
-        
-        m2 = pattern_level2.match(line)
-        if m2:
-            lvl2_idx = m2.group(1)
-            lvl2_title = m2.group(2).strip()
-            source_str = m2.group(3)
-            sources = []
-            if source_str:
-                sources = re.findall(r'"([^"]+)"', source_str)
-            if current_l1 is not None:
-                data[current_l1]["sub_sections"][lvl2_idx] = {
-                    "title": lvl2_title,
-                    "source": sources,
-                    "content": []
-                }
-                current_l2 = lvl2_idx
             continue
         
         if current_l1 is not None and current_l2 is not None:
@@ -95,10 +98,18 @@ def process_text_to_json(input_filepath: str):
     """
     从输入文本文件读取内容，经过过滤、清洗和解析后，写入与输入文件同名的JSON文件。
     """
+    # 读入目标txt文件
     content = read_txt_to_string(input_filepath)
+    # 过滤字符串，只保留以#或-开头的行，其他行剔除
     filtered_content = filter_lines(content)
+    # 清洗掉所有空格、-、#
     cleaned_content = clean_text(filtered_content)
+    # 按照各级标题进行分割，分成：章节、来源、内容
     parsed_content = parse_content(cleaned_content)
+    # logging.info(f"读入文件内容: {content}")
+    # logging.info(f"过滤字符串后文件内容: {filtered_content}")
+    logging.info(f"清洗处理之后文件内容: {cleaned_content}")
+    logging.info(f"标题分割之后文件内容: {parsed_content}")
     
     base, _ = os.path.splitext(input_filepath)
     output_filepath = base + '.json'
@@ -107,7 +118,7 @@ def process_text_to_json(input_filepath: str):
 
 def batch_process_txt_json(folder_path: str):
     """
-    递归遍历文件夹，处理所有 .txt 文件，调用 process_text_to_json。
+    递归遍历文件夹，处理所有 .txt 文件，调用 process_text_to_json
     """
     folder_path = os.path.join(folder_path, 'merging_files')
     for root, _, files in os.walk(folder_path):
@@ -121,5 +132,5 @@ def batch_process_txt_json(folder_path: str):
                     logging.error(f"处理文件 {txt_path} 时出错: {e}", exc_info=True)
 
 if __name__ == '__main__':
-    folder_to_process = r'D:\python_workspace\LLM_apply\FileMerge\Module_merge'
+    folder_to_process = r'D:\compile\FileMerge\projects_txt_modules\merging_files'
     batch_process_txt_json(folder_to_process)

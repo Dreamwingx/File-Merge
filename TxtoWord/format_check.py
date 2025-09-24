@@ -13,6 +13,11 @@ def remove_inner_empty_lines(doc):
 
 
 def correct_and_convert_numbered_paragraphs(root_folder_path):
+    '''
+    该 Python 函数用于处理 Word 文档（merged.docx）中的段落格式
+    核心是将特定格式的无序列表或多行文本转换为规范的编号 / 结构化文本，并生成新的格式化文档（formated.docx）
+    适用于文档整理、格式标准化场景（如报告、资料汇编）
+    '''
     # 构建目标文件路径 merged.docx
     docx_path = os.path.join(root_folder_path, 'merging_files', 'word_files', 'merged.docx')
     if not os.path.isfile(docx_path):
@@ -79,5 +84,5 @@ def correct_and_convert_numbered_paragraphs(root_folder_path):
 
 
 if __name__ == "__main__":
-    folder_path = r'D:\python_workspace\LLM_apply\FileMerge\projects_txt_modules'
+    folder_path = r'D:\compile\FileMerge\projects_txt_modules'
     correct_and_convert_numbered_paragraphs(folder_path)

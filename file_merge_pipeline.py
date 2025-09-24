@@ -3,6 +3,10 @@ import os
 import time
 
 from TxtoWord.format_check import correct_and_convert_numbered_paragraphs
+from FilePreProcess.generate_json import generate_first_level_titles_json
+from SummaryExtract.batch_summary_extract import batch_process_json_dir
+from FilePreProcess.utils import setup_logger, get_log_file_path, clean_old_logs
+from TxtoWord.format_check import correct_and_convert_numbered_paragraphs
 from TxtoWord.txt_to_word import process_and_merge_all_files
 from TxtoWord.title_fromat import batch_reformat_titles
 from check_format import check_module_files
@@ -12,6 +16,7 @@ from Module_merge.text_to_json import batch_process_txt_json
 from Module_merge.merge_prepare import merge_json_files_with_suffix
 from Module_merge.merge import merge_by_folder
 from Module_merge.classifier import batch_process_folders
+from Module_merge.fix_outline_numbering import process_all_outline_files
 from SummaryExtract.batch_summary_extract import batch_process_json_dir
 from SummaryExtract.title_extract import batch_process_txt_files
 from SummaryExtract.format import recursive_process_folder
@@ -33,7 +38,7 @@ def process_word_documents(input_dir, output_root, log_root_dir="log", days_to_k
     total_steps = 12
     current_step = 0
     history = []  # 保存历史步骤耗时
-    
+
     def step_start(step_name):
         # 新增：步骤开始时调用
         if progress_callback:
@@ -68,10 +73,18 @@ def process_word_documents(input_dir, output_root, log_root_dir="log", days_to_k
 
     # 创建输出目录（如果不存在）
     os.makedirs(output_root, exist_ok=True)
+    result_path = []    # 调试用
 
     logging.info("开始批量处理Word文档...")
 
-    # 1. Word文档切分成txt文件
+    #0.5 读取目录生成json文件，如果读取失败则使用默认配置
+    step_start("生成标题json文件")
+    start = time.time()
+    generate_first_level_titles_json(input_dir)
+    elapsed = time.time() - start
+    step_done("生成标题json文件", elapsed)
+
+    # 1. Word文档切分成txt文件,跳过目录部分呢
     step_start("文档切分")
     start = time.time()
     batch_process_word_files(input_dir, output_root, module_config_file)
@@ -85,21 +98,21 @@ def process_word_documents(input_dir, output_root, log_root_dir="log", days_to_k
     elapsed = time.time() - start
     step_done("检查模块文件", elapsed)
 
-    # 3. 从txt文档中提取多级标题和对应内容索引
+    # 3. 从txt文档中提取多级标题和对应内容索引，保存到json文件
     step_start("提取多级标题")
     start = time.time()
-    batch_process_txt_files(output_root)
+    batch_process_txt_files(output_root)    #这一步有可能也会由我做修改
     elapsed = time.time() - start
     step_done("提取多级标题", elapsed)
 
-    # 4. 对应的json文件中提取摘要
+    # 4. 用大模型 对应的json文件中提取摘要 到Summury
     step_start("提取摘要")
     start = time.time()
-    # batch_process_json_dir(output_root)
+    batch_process_json_dir(output_root)     #大模型取摘要，保存到summury
     elapsed = time.time() - start
     step_done("提取摘要", elapsed)
 
-    # 5. json文件内容格式化
+    # 5. json文件内容格式化，例如去掉生成文字开头的“摘要：”等无用信息
     step_start("格式化JSON文件")
     start = time.time()
     recursive_process_folder(output_root)
@@ -113,14 +126,21 @@ def process_word_documents(input_dir, output_root, log_root_dir="log", days_to_k
     elapsed = time.time() - start
     step_done("合并文件预处理", elapsed)
 
-    # 7. 重新组合标题
+    # 7. 用大模型 重新组合新大纲
     step_start("重组标题")
     start = time.time()
-    # batch_process_folders(output_root)
+    batch_process_folders(output_root)
     elapsed = time.time() - start
     step_done("重组标题", elapsed)
 
-    # 8. 重组结果格式化为json
+    # 7.5. structure.txt文件格式化处理
+    step_start("structure.txt文件格式化处理JSON")
+    start = time.time()
+    process_all_outline_files(output_root)
+    elapsed = time.time() - start
+    step_done("structure.txt文件格式化处理JSON", elapsed)
+
+    # 8. 重组结果为json
     step_start("结果格式化为JSON")
     start = time.time()
     batch_process_txt_json(output_root)
@@ -130,31 +150,29 @@ def process_word_documents(input_dir, output_root, log_root_dir="log", days_to_k
     # 9. 生成索引
     step_start("生成索引")
     start = time.time()
-    enrich_all_subfolders(output_root)
+    enrich_all_subfolders(output_root)  # 丰富了json文件索引，这一步没有特别看懂它的作用
     elapsed = time.time() - start
     step_done("生成索引", elapsed)
 
-    # 10. 合并json文件
+    # 10. 用大模型 合并json文件
     step_start("合并章节文件")
     start = time.time()
     merge_by_folder(output_root)
     elapsed = time.time() - start
     step_done("合并章节文件", elapsed)
 
-    # 11. 合并所有的merged.txt文件
+    # 11. 合并所有的merged.txt文件, 测试用无实意
     step_start("合并所有文件")
     start = time.time()
-    # merge_merged_txts(output_root)
+    merge_merged_txts(output_root)
     elapsed = time.time() - start
     step_done("合并所有文件", elapsed)
 
     # 12. 生成最终的合并结果Word文档
     step_start("生成最终Word文档")
     start = time.time()
-    # 批量对标题进行格式化，并转换为Word文档
-    batch_reformat_titles(output_root)
-    # 生成最终的Word文档
-    process_and_merge_all_files(output_root)
+    batch_reformat_titles(output_root)  # 批量对标题进行格式化，并转换为Word文档
+    process_and_merge_all_files(output_root)    # 生成最终的Word文档
     result_path = correct_and_convert_numbered_paragraphs(output_root)
     elapsed = time.time() - start
     step_done("生成最终Word文档", elapsed)

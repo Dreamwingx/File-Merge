@@ -176,5 +176,5 @@ def batch_reformat_titles(base_folder):
 
 if __name__ == "__main__":
     #示例调用：
-    batch_reformat_titles('D:\python_workspace\LLM_apply\FileMerge\projects_txt_modules')
+    batch_reformat_titles('D:\compile\FileMerge\projects_txt_modules')
     # md_to_docx(r"D:\python_workspace\LLM_apply\FileMerge\TxtoWord\output.md", "test2.docx")

@@ -4,6 +4,9 @@ from tqdm import tqdm
 from .file_processor import process_word_file
 
 def batch_process_word_files(input_dir: str, output_root: str, module_config_file: str):
+    '''
+    该函数用于批量处理指定目录下的 Word 文档（.docx），通过调用process_word_file函数对每个文件进行处理，并将结果输出到指定的根目录
+    '''
     if not os.path.isdir(input_dir):
         logging.error(f"输入目录不存在: {input_dir}")
         return

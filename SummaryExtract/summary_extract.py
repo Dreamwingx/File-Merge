@@ -47,6 +47,7 @@ def build_prompt(section_title: str, content_text: str):
                 请根据编号区分层级，提取：
                 1. 二级标题（{section_title}）整体摘要，约150-200字；
                 2. 每个三级标题对应的摘要，约100字。
+                3. 三级标题中包含多少个四级标题都全部进行整合摘要，不输出四级标题
 
                 请按如下格式输出：
 
@@ -83,6 +84,83 @@ def build_simple_section_prompt(section_title: str, content_text: str):
     return prompt.strip()
 
 
+def correct_title_formats(input_text):
+    """
+      修正二级和三级标题中的格式错误，删除中间多余的1，保留首尾有效数字
+
+      功能说明：
+          1. 处理二级标题：将格式如 x.1.y、x.1.1.y 等修正为 x.y（保留第一个和最后一个数字）
+          2. 处理三级标题：将格式如 x.y.1.z、x.y.1.1.z 等修正为 x.y.z（保留前两个和最后一个数字）
+          3. 通过"二级标题摘要："和"三级标题摘要："标记识别对应标题区域
+          4. 非标题行和已正确格式的标题保持不变
+
+      参数：
+          llm_output (str): 包含标题内容的原始字符串，需包含标题摘要标记
+
+      返回：
+          str: 修正后的字符串，标题格式已标准化
+      """
+    lines = input_text.split('\n')
+    corrected_lines = []
+    in_secondary = False  # 是否在二级标题区域
+    in_tertiary = False  # 是否在三级标题区域
+
+    number_pattern = re.compile(r'(\d+)(\.\d+)+')
+
+    for line in lines:
+        if "二级标题摘要：" in line:
+            corrected_lines.append(line)
+            in_secondary = True
+            in_tertiary = False
+            continue
+        if "三级标题摘要：" in line:
+            corrected_lines.append(line)
+            in_secondary = False
+            in_tertiary = True
+            continue
+
+        # 处理二级标题
+        if in_secondary:
+            match = number_pattern.search(line)
+            if match:
+                original_num = match.group()
+                nums = original_num.split('.')
+
+                if len(nums) >= 2:
+                    first = nums[0]
+                    last = nums[-1]
+                    corrected_num = f"{first}.{last}"
+
+                    # 替换原数字部分
+                    corrected_line = line.replace(original_num, corrected_num, 1)
+                    corrected_lines.append(corrected_line)
+                    logging.info(f"{corrected_line}")
+                    continue
+
+        # 处理三级标题
+        if in_tertiary:
+            match = number_pattern.search(line)
+            if match:
+                original_num = match.group()
+                nums = original_num.split('.')
+
+                if len(nums) >= 3:
+                    first = nums[0]
+                    second = nums[1]
+                    last = nums[-1]
+                    corrected_num = f"{first}.{second}.{last}"
+
+                    # 替换原数字部分
+                    corrected_line = line.replace(original_num, corrected_num, 1)
+                    corrected_lines.append(corrected_line)
+                    logging.info(f"{corrected_line}")
+                    continue
+
+        corrected_lines.append(line)
+
+    return '\n'.join(corrected_lines)
+
+
 def parse_llm_output(output: str):
     result = {
         "section_title": "",
@@ -116,6 +194,16 @@ def parse_llm_output(output: str):
     return result
 
 def process_json_and_generate_summaries(json_filepath: str):
+    """
+    处理JSON文件，根据其中记录的章节信息从文本文件中提取内容，
+    调用大模型生成章节摘要，并将结果更新到JSON数据中
+
+    参数:
+        json_filepath: JSON文件的路径
+
+    返回:
+        更新后的JSON数据（包含生成的摘要），如果处理失败则返回空字典或原始数据
+    """
     json_data = load_json_file(json_filepath)
     if not json_data:
         logging.warning("JSON文件为空或格式错误，无法处理")
@@ -125,7 +213,7 @@ def process_json_and_generate_summaries(json_filepath: str):
     if not text_filepath:
         raise ValueError("JSON中缺少source_txt字段，无法读取文本文件路径")
 
-    text_lines = read_text_lines(text_filepath)
+    text_lines = read_text_lines(text_filepath)         #error出现在这里
     if not text_lines:
         logging.warning(f"文本文件 {text_filepath} 为空或无法读取，无法生成摘要")
         return json_data
@@ -177,6 +265,11 @@ def process_json_and_generate_summaries(json_filepath: str):
             llm_output = chat(prompt, "summarization")
             logging.info(f"大模型输出（{section_key}）：\n{llm_output}")
 
+            # # 修正格式
+            # corrected_output = correct_title_formats(llm_output)
+            # logging.info(f"修正格式后内容：{corrected_output}")
+
+            # 把大模型输出内容提取到json文件中
             parsed = parse_llm_output(llm_output)
 
             section_val["summary"] = parsed.get("section_summary", "")
@@ -184,6 +277,5 @@ def process_json_and_generate_summaries(json_filepath: str):
             for sub_key, sub_val in subsections.items():
                 summary = parsed.get("subsections_summary", {}).get(sub_key, "")
                 sub_val["summary"] = summary
-
 
     return json_data

@@ -29,10 +29,13 @@ def extract_title_index_with_lines(txt_filepath, json_filepath=None):
 
     with open(txt_filepath, 'r', encoding='utf-8') as f:
         lines = f.readlines()
+    # logging.info(f"待处理成json的txt文件读取为：{lines}")
 
     for idx, line in enumerate(lines):
         line_num = idx + 1
-        line_strip = line.strip()
+        line_tmp = line.strip()
+        line_strip = line_tmp.rstrip('\u200B').strip()
+        # logging.info(f"{line_num} {line_strip}")
 
         # 匹配三级标题优先
         m3 = pattern_level3.match(line_strip)
@@ -71,6 +74,7 @@ def extract_title_index_with_lines(txt_filepath, json_filepath=None):
         result[current_level2]['subsections'][current_level3]['end_line'] = total_lines
     if current_level2:
         result[current_level2]['end_line'] = total_lines
+    # logging.info(f"json索引创建完毕，结果为：{result}")
 
     # 在生成json文件名之前，先把txt的绝对路径写入结果
     result["source_txt"] = os.path.abspath(txt_filepath)
@@ -93,12 +97,6 @@ def batch_process_txt_files(root_dir):
     批量处理root_dir下所有txt文件，
     json放在 root_dir/output/一级子目录/ 目录下，
     不重建更深层目录结构。
-
-    Args:
-        root_dir (str): 根目录路径
-
-    Returns:
-        None
     """
     root_dir = os.path.abspath(root_dir)
     output_dir = os.path.join(root_dir, 'Title')
@@ -122,19 +120,17 @@ def batch_process_txt_files(root_dir):
     for dirpath, filename in tqdm(txt_files, desc="多级标题提取", unit="文件"):
         txt_path = os.path.join(dirpath, filename)
 
-        # 计算相对于root_dir的相对路径
         rel_path = os.path.relpath(dirpath, root_dir)
-        # 获取一级子目录名
         first_level_folder = rel_path.split(os.sep)[0] if rel_path != '.' else ''
 
         if first_level_folder == '':
             # 如果txt文件直接放在root_dir目录下，直接放output下根目录
             target_dir = output_dir
         else:
-            # json统一放到 output/一级子目录/
             target_dir = os.path.join(output_dir, first_level_folder)
 
         os.makedirs(target_dir, exist_ok=True)
+        # 寻找到看一级子目录用于新建json文件
 
         base_name = os.path.splitext(filename)[0]
         json_filename = base_name + '.json'

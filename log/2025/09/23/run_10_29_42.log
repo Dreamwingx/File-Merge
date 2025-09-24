@@ -1,0 +1,21 @@
+[2025-09-23 10:29:42] INFO [utils.py:92 clean_old_logs()] - 日志文件清理完成，删除文件数量：0
+[2025-09-23 10:29:42] INFO [utils.py:106 clean_old_logs()] - 空目录清理完成，删除目录数量：0
+[2025-09-23 10:29:42] INFO [file_merge_pipeline.py:78 process_word_documents()] - 开始批量处理Word文档...
+[2025-09-23 10:29:42] INFO [title_fromat.py:166 batch_reformat_titles()] - 已生成MD文件: projects_txt_modules\merging_files\reformat_tilte\1_项目总要求与里程碑节点要求.md
+[2025-09-23 10:29:45] INFO [title_fromat.py:127 md_to_docx()] - 转换成功，输出文件：projects_txt_modules\merging_files\word_files\1_项目总要求与里程碑节点要求.docx
+[2025-09-23 10:29:45] INFO [title_fromat.py:166 batch_reformat_titles()] - 已生成MD文件: projects_txt_modules\merging_files\reformat_tilte\2_里程碑节点任务完成情况.md
+[2025-09-23 10:29:46] INFO [title_fromat.py:127 md_to_docx()] - 转换成功，输出文件：projects_txt_modules\merging_files\word_files\2_里程碑节点任务完成情况.docx
+[2025-09-23 10:29:46] INFO [title_fromat.py:166 batch_reformat_titles()] - 已生成MD文件: projects_txt_modules\merging_files\reformat_tilte\3_组织管理情况.md
+[2025-09-23 10:29:46] INFO [title_fromat.py:127 md_to_docx()] - 转换成功，输出文件：projects_txt_modules\merging_files\word_files\3_组织管理情况.docx
+[2025-09-23 10:29:46] INFO [title_fromat.py:166 batch_reformat_titles()] - 已生成MD文件: projects_txt_modules\merging_files\reformat_tilte\4_问题及建议.md
+[2025-09-23 10:29:47] INFO [title_fromat.py:127 md_to_docx()] - 转换成功，输出文件：projects_txt_modules\merging_files\word_files\4_问题及建议.docx
+[2025-09-23 10:29:47] INFO [title_fromat.py:166 batch_reformat_titles()] - 已生成MD文件: projects_txt_modules\merging_files\reformat_tilte\5_下一步工作安排.md
+[2025-09-23 10:29:47] INFO [title_fromat.py:127 md_to_docx()] - 转换成功，输出文件：projects_txt_modules\merging_files\word_files\5_下一步工作安排.docx
+[2025-09-23 10:29:48] INFO [txt_to_word.py:173 process_and_merge_all_files()] - 已处理并合并：1_项目总要求与里程碑节点要求.docx
+[2025-09-23 10:29:48] INFO [txt_to_word.py:173 process_and_merge_all_files()] - 已处理并合并：2_里程碑节点任务完成情况.docx
+[2025-09-23 10:29:49] INFO [txt_to_word.py:173 process_and_merge_all_files()] - 已处理并合并：3_组织管理情况.docx
+[2025-09-23 10:29:50] INFO [txt_to_word.py:173 process_and_merge_all_files()] - 已处理并合并：4_问题及建议.docx
+[2025-09-23 10:29:50] INFO [txt_to_word.py:173 process_and_merge_all_files()] - 已处理并合并：5_下一步工作安排.docx
+[2025-09-23 10:29:50] INFO [txt_to_word.py:177 process_and_merge_all_files()] - 合并完成，保存为 merged.docx
+[2025-09-23 10:29:51] INFO [file_merge_pipeline.py:56 step_done()] - 生成最终Word文档 完成，耗时 9.58 秒，进度 8.3%
+[2025-09-23 10:29:51] INFO [file_merge_pipeline.py:180 process_word_documents()] - 批量处理完成！

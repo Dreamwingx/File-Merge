@@ -179,7 +179,7 @@ def process_and_merge_all_files(folder_path, merged_filename="merged.docx"):
 
 # 使用示例
 if __name__ == "__main__":
-    root_dir = r"D:\python_workspace\LLM_apply\FileMerge\projects_txt_modules"  # 这里替换成您的根目录路径
+    root_dir = r"D:\compile\FileMerge\projects_txt_modules"  # 这里替换成您的根目录路径
     try:
         merged_file_path = process_and_merge_all_files(root_dir)
         if merged_file_path:

@@ -71,5 +71,5 @@ def merge_all_txts_in_folder(folder_path):
     print(f"合并完成，输出文件：{output_file_path}")
 
 if __name__ == "__main__":
-    root_directory = r"D:\python_workspace\LLM_apply\FileMerge\FilePreProcess\high_words\基于知识图谱的传统机械行业多模态应用项目申请书"  # 请替换为您的文件夹根目录路径
+    root_directory = r"D:\compile\FileMerge\FilePreProcess\high_words\基于知识图谱的传统机械行业多模态应用项目申请书"  # 请替换为您的文件夹根目录路径
     merge_all_txts_in_folder(root_directory)

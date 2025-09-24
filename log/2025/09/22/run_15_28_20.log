@@ -1,0 +1,104 @@
+[2025-09-22 15:28:20] INFO [utils.py:92 clean_old_logs()] - 日志文件清理完成，删除文件数量：24
+[2025-09-22 15:28:20] INFO [utils.py:106 clean_old_logs()] - 空目录清理完成，删除目录数量：2
+[2025-09-22 15:28:20] INFO [file_merge_pipeline.py:78 process_word_documents()] - 开始批量处理Word文档...
+[2025-09-22 15:28:20] INFO [generate_json.py:71 extract_first_level_headings_with_ai()] - 检测到的Word文件数量: 3, 文件列表: ['榴弹炮引信基型结构设计年度里程碑节点总结报告.docx', '步兵地雷引信基型结构设计年度里程碑节点总结报告.docx', '迫击炮引信基型结构设计年度里程碑节点总结报告.docx']
+[2025-09-22 15:28:20] INFO [generate_json.py:80 extract_first_level_headings_with_ai()] - 找到docx文件: D:\compile\FileMerge\uploaded_input\榴弹炮引信基型结构设计年度里程碑节点总结报告.docx
+[2025-09-22 15:28:20] INFO [generate_json.py:99 extract_first_level_headings_with_ai()] - 开始请求大模型提取一级标题：
+[2025-09-22 15:28:21] INFO [_client.py:1025 _send_single_request()] - HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+[2025-09-22 15:28:28] INFO [generate_json.py:105 extract_first_level_headings_with_ai()] - 大模型输出：
+项目总要求与里程碑节点要求
+里程碑节点任务完成情况
+组织管理情况
+问题及建议
+下一步工作安排
+[2025-09-22 15:28:28] INFO [generate_json.py:48 save_headings_to_json()] - 标题已成功保存到: D:\compile\FileMerge\module_config.json
+[2025-09-22 15:28:28] INFO [generate_json.py:49 save_headings_to_json()] - 共保存了 5 个标题
+[2025-09-22 15:28:28] INFO [generate_json.py:123 generate_first_level_titles_json()] - function函数调用成功
+[2025-09-22 15:28:28] INFO [file_merge_pipeline.py:56 step_done()] - 生成标题json文件 完成，耗时 7.91 秒，进度 8.3%
+[2025-09-22 15:28:28] INFO [batch_runner.py:15 batch_process_word_files()] - 检测到的Word文件数量: 3, 文件列表: ['榴弹炮引信基型结构设计年度里程碑节点总结报告.docx', '步兵地雷引信基型结构设计年度里程碑节点总结报告.docx', '迫击炮引信基型结构设计年度里程碑节点总结报告.docx']
+[2025-09-22 15:28:28] INFO [batch_runner.py:19 batch_process_word_files()] - 准备处理文件: D:\compile\FileMerge\uploaded_input\榴弹炮引信基型结构设计年度里程碑节点总结报告.docx
+[2025-09-22 15:28:28] INFO [file_processor.py:24 process_word_file()] - 开始处理文件: D:\compile\FileMerge\uploaded_input\榴弹炮引信基型结构设计年度里程碑节点总结报告.docx
+[2025-09-22 15:28:28] INFO [file_processor.py:32 process_word_file()] - 完整doc文件内容: <docx.document.Document object at 0x0000013A01699E50>
+[2025-09-22 15:28:28] INFO [text_splitter.py:39 split_text_by_modules()] - module_titles:['1. 项目总要求与里程碑节点要求', '2. 里程碑节点任务完成情况', '3. 组织管理情况', '4. 问题及建议', '5. 下一步工作安排']
+[2025-09-22 15:28:28] INFO [text_splitter.py:53 split_text_by_modules()] - titles_pattern:^(?:.*)项目总要求与里程碑节点要求\s*$|^(?:.*)里程碑节点任务完成情况\s*$|^(?:.*)组织管理情况\s*$|^(?:.*)问题及建议\s*$|^(?:.*)下一步工作安排\s*$
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:4,1 项目总要求与里程碑节点要求
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:8,2 里程碑节点任务完成情况
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:15,3 组织管理情况
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:19,4 问题及建议
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:22,5 下一步工作安排
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:25,1 项目总要求与里程碑节点要求
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:80,2 里程碑节点任务完成情况
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:113,3 组织管理情况
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:152,4 问题及建议
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:164,5 下一步工作安排
+[2025-09-22 15:28:28] INFO [text_splitter.py:90 split_text_by_modules()] - module_positions:[(25, '1. 项目总要求与里程碑节点要求'), (80, '2. 里程碑节点任务完成情况'), (113, '3. 组织管理情况'), (152, '4. 问题及建议'), (164, '5. 下一步工作安排')]
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\榴弹炮引信基型结构设计年度里程碑节点总结报告​\1_项目总要求与里程碑节点要求.txt
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\榴弹炮引信基型结构设计年度里程碑节点总结报告​\2_里程碑节点任务完成情况.txt
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\榴弹炮引信基型结构设计年度里程碑节点总结报告​\3_组织管理情况.txt
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\榴弹炮引信基型结构设计年度里程碑节点总结报告​\4_问题及建议.txt
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\榴弹炮引信基型结构设计年度里程碑节点总结报告​\5_下一步工作安排.txt
+[2025-09-22 15:28:28] INFO [batch_runner.py:19 batch_process_word_files()] - 准备处理文件: D:\compile\FileMerge\uploaded_input\步兵地雷引信基型结构设计年度里程碑节点总结报告.docx
+[2025-09-22 15:28:28] INFO [file_processor.py:24 process_word_file()] - 开始处理文件: D:\compile\FileMerge\uploaded_input\步兵地雷引信基型结构设计年度里程碑节点总结报告.docx
+[2025-09-22 15:28:28] INFO [file_processor.py:32 process_word_file()] - 完整doc文件内容: <docx.document.Document object at 0x0000013A0017CAD0>
+[2025-09-22 15:28:28] INFO [text_splitter.py:39 split_text_by_modules()] - module_titles:['1. 项目总要求与里程碑节点要求', '2. 里程碑节点任务完成情况', '3. 组织管理情况', '4. 问题及建议', '5. 下一步工作安排']
+[2025-09-22 15:28:28] INFO [text_splitter.py:53 split_text_by_modules()] - titles_pattern:^(?:.*)项目总要求与里程碑节点要求\s*$|^(?:.*)里程碑节点任务完成情况\s*$|^(?:.*)组织管理情况\s*$|^(?:.*)问题及建议\s*$|^(?:.*)下一步工作安排\s*$
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:5,1 项目总要求与里程碑节点要求
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:9,2 里程碑节点任务完成情况
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:16,3 组织管理情况
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:20,4 问题及建议
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:23,5 下一步工作安排
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:27,1 项目总要求与里程碑节点要求
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:101,2 里程碑节点任务完成情况
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:134,3 组织管理情况
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:173,4 问题及建议
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:187,5 下一步工作安排
+[2025-09-22 15:28:28] INFO [text_splitter.py:90 split_text_by_modules()] - module_positions:[(27, '1. 项目总要求与里程碑节点要求'), (101, '2. 里程碑节点任务完成情况'), (134, '3. 组织管理情况'), (173, '4. 问题及建议'), (187, '5. 下一步工作安排')]
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\步兵地雷引信基型结构设计年度里程碑节点总结报告\1_项目总要求与里程碑节点要求.txt
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\步兵地雷引信基型结构设计年度里程碑节点总结报告\2_里程碑节点任务完成情况.txt
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\步兵地雷引信基型结构设计年度里程碑节点总结报告\3_组织管理情况.txt
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\步兵地雷引信基型结构设计年度里程碑节点总结报告\4_问题及建议.txt
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\步兵地雷引信基型结构设计年度里程碑节点总结报告\5_下一步工作安排.txt
+[2025-09-22 15:28:28] INFO [batch_runner.py:19 batch_process_word_files()] - 准备处理文件: D:\compile\FileMerge\uploaded_input\迫击炮引信基型结构设计年度里程碑节点总结报告.docx
+[2025-09-22 15:28:28] INFO [file_processor.py:24 process_word_file()] - 开始处理文件: D:\compile\FileMerge\uploaded_input\迫击炮引信基型结构设计年度里程碑节点总结报告.docx
+[2025-09-22 15:28:28] INFO [file_processor.py:32 process_word_file()] - 完整doc文件内容: <docx.document.Document object at 0x0000013A01693DD0>
+[2025-09-22 15:28:28] INFO [text_splitter.py:39 split_text_by_modules()] - module_titles:['1. 项目总要求与里程碑节点要求', '2. 里程碑节点任务完成情况', '3. 组织管理情况', '4. 问题及建议', '5. 下一步工作安排']
+[2025-09-22 15:28:28] INFO [text_splitter.py:53 split_text_by_modules()] - titles_pattern:^(?:.*)项目总要求与里程碑节点要求\s*$|^(?:.*)里程碑节点任务完成情况\s*$|^(?:.*)组织管理情况\s*$|^(?:.*)问题及建议\s*$|^(?:.*)下一步工作安排\s*$
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:5,项目总要求与里程碑节点要求
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:9,里程碑节点任务完成情况
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:16,组织管理情况
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:20,问题及建议
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:23,下一步工作安排
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:27,1 项目总要求与里程碑节点要求
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:81,2 里程碑节点任务完成情况
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:111,3 组织管理情况
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:147,4 问题及建议
+[2025-09-22 15:28:28] INFO [text_splitter.py:78 split_text_by_modules()] - found_module_positions:159,5 下一步工作安排
+[2025-09-22 15:28:28] INFO [text_splitter.py:90 split_text_by_modules()] - module_positions:[(27, '1. 项目总要求与里程碑节点要求'), (81, '2. 里程碑节点任务完成情况'), (111, '3. 组织管理情况'), (147, '4. 问题及建议'), (159, '5. 下一步工作安排')]
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\迫击炮引信基型结构设计年度里程碑节点总结报告\1_项目总要求与里程碑节点要求.txt
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\迫击炮引信基型结构设计年度里程碑节点总结报告\2_里程碑节点任务完成情况.txt
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\迫击炮引信基型结构设计年度里程碑节点总结报告\3_组织管理情况.txt
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\迫击炮引信基型结构设计年度里程碑节点总结报告\4_问题及建议.txt
+[2025-09-22 15:28:28] INFO [file_processor.py:94 process_word_file()] - 保存模块文件: projects_txt_modules\迫击炮引信基型结构设计年度里程碑节点总结报告\5_下一步工作安排.txt
+[2025-09-22 15:28:28] INFO [file_merge_pipeline.py:56 step_done()] - 文档切分 完成，耗时 0.10 秒，进度 16.7%
+[2025-09-22 15:28:28] INFO [check_format.py:39 check_module_files()] - 所有子文件夹均包含完整且正确的模块txt文件
+[2025-09-22 15:28:28] INFO [file_merge_pipeline.py:56 step_done()] - 检查模块文件 完成，耗时 0.00 秒，进度 25.0%
+[2025-09-22 15:28:28] INFO [title_extract.py:105 batch_process_txt_files()] - 根目录：D:\compile\FileMerge\projects_txt_modules
+[2025-09-22 15:28:28] INFO [title_extract.py:106 batch_process_txt_files()] - 输出目录：D:\compile\FileMerge\projects_txt_modules\Title
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\榴弹炮引信基型结构设计年度里程碑节点总结报告​\1_项目总要求与里程碑节点要求.json
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\榴弹炮引信基型结构设计年度里程碑节点总结报告​\2_里程碑节点任务完成情况.json
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\榴弹炮引信基型结构设计年度里程碑节点总结报告​\3_组织管理情况.json
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\榴弹炮引信基型结构设计年度里程碑节点总结报告​\4_问题及建议.json
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\榴弹炮引信基型结构设计年度里程碑节点总结报告​\5_下一步工作安排.json
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\步兵地雷引信基型结构设计年度里程碑节点总结报告\1_项目总要求与里程碑节点要求.json
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\步兵地雷引信基型结构设计年度里程碑节点总结报告\2_里程碑节点任务完成情况.json
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\步兵地雷引信基型结构设计年度里程碑节点总结报告\3_组织管理情况.json
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\步兵地雷引信基型结构设计年度里程碑节点总结报告\4_问题及建议.json
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\步兵地雷引信基型结构设计年度里程碑节点总结报告\5_下一步工作安排.json
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\迫击炮引信基型结构设计年度里程碑节点总结报告\1_项目总要求与里程碑节点要求.json
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\迫击炮引信基型结构设计年度里程碑节点总结报告\2_里程碑节点任务完成情况.json
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\迫击炮引信基型结构设计年度里程碑节点总结报告\3_组织管理情况.json
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\迫击炮引信基型结构设计年度里程碑节点总结报告\4_问题及建议.json
+[2025-09-22 15:28:28] INFO [title_extract.py:92 extract_title_index_with_lines()] - 已生成标题索引json文件：D:\compile\FileMerge\projects_txt_modules\Title\迫击炮引信基型结构设计年度里程碑节点总结报告\5_下一步工作安排.json
+[2025-09-22 15:28:28] INFO [title_extract.py:142 batch_process_txt_files()] - 批量处理完成。
+[2025-09-22 15:28:28] INFO [file_merge_pipeline.py:56 step_done()] - 提取多级标题 完成，耗时 0.04 秒，进度 33.3%
+[2025-09-22 15:28:28] INFO [file_merge_pipeline.py:180 process_word_documents()] - 批量处理完成！

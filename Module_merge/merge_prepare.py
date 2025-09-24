@@ -2,6 +2,7 @@ import json
 import os
 import shutil
 import logging
+from collections import defaultdict
 
 def get_unique_file_path(folder, filename):
     """
@@ -20,7 +21,7 @@ def merge_json_files_with_suffix(base_root):
     parent_dir = os.path.dirname(src_root.rstrip(os.sep))
     merging_dir = os.path.join(parent_dir, 'merging_files')
 
-    # 新增部分：删除merging_files下的reformat_title和word_files文件夹
+    # 新增部分：删除merging_files下的reformat_title和word_files文件夹，防止存在旧档
     for subfolder in ['reformat_title', 'word_files']:
         folder_to_delete = os.path.join(merging_dir, subfolder)
         if os.path.exists(folder_to_delete) and os.path.isdir(folder_to_delete):
@@ -30,11 +31,13 @@ def merge_json_files_with_suffix(base_root):
             except Exception as e:
                 logging.error(f"删除文件夹 {folder_to_delete} 失败：{e}")
 
+    # 获取Summary文件夹下的所有子文件夹列表
     subfolders = [f for f in os.listdir(src_root) if os.path.isdir(os.path.join(src_root, f))]
     if not subfolders:
         logging.info("A下面没有子文件夹，程序退出")
         return
 
+    # 获取第一个子文件夹的路径、文件名
     first_folder_path = os.path.join(src_root, subfolders[0])
     json_filenames = [f for f in os.listdir(first_folder_path) if f.endswith('.json')]
 
@@ -71,15 +74,68 @@ def merge_json_files_with_suffix(base_root):
     # 对每个子文件夹执行重命名冲突处理
     rename_all_subfolders_in_merging(merging_dir)
     logging.info(f"所有文件已复制到 {merging_dir}，并处理了重命名冲突。")
-    
-def rename_duplicate_titles_in_folder(folder):
-    """
-    对folder下所有json文件，检查一级和二级标题重复情况，给重复标题加编号区分。
-    
-    修改原文件。
-    """
 
-    # 读取所有json数据，存储结构： {filename: json_data}
+def collect_all_titles_global(json_datas):
+    """
+    全局遍历所有文件，收集每个标题文本出现的位置
+    返回：
+      title_occurrences: {title_text: [ (fname, path_tuple) ]}
+    """
+    title_occurrences = defaultdict(list)
+    for fname, data in json_datas.items():
+        def walk(node, path):
+            for k, v in node.items():
+                if k == "source_txt":
+                    continue
+                curr_path = path + (k,)
+                title_occurrences[k].append((fname, curr_path))
+                subsections = v.get("subsections", {})
+                if isinstance(subsections, dict) and subsections:
+                    walk(subsections, curr_path)
+        walk(data, ())
+    return title_occurrences
+
+def create_global_rename_map(title_occurrences):
+    """
+    对所有全局重复标题建立重命名映射:
+    返回 rename_map: {fname: {path_tuple: new_title}}
+    """
+    rename_map = defaultdict(dict)
+    for title, occur_list in title_occurrences.items():
+        if len(occur_list) > 1:
+            for idx, (fname, path) in enumerate(occur_list, 1):
+                new_title = f"{title}({idx})"
+                rename_map[fname][path] = new_title
+    return rename_map
+
+def rewrite_json_global(json_datas, rename_map):
+    """
+    按全局重命名映射重写数据
+    """
+    def walk(d, path, fname):
+        new_obj = {}
+        for k, v in d.items():
+            if k == "source_txt":
+                new_obj[k] = v
+                continue
+            curr_path = path + (k,)
+            new_k = rename_map.get(fname, {}).get(curr_path, k)
+            subsections = v.get("subsections", {})
+            if isinstance(subsections, dict) and subsections:
+                new_sub = walk(subsections, curr_path, fname)
+                new_v = v.copy()
+                new_v["subsections"] = new_sub
+                new_obj[new_k] = new_v
+            else:
+                new_obj[new_k] = v
+        return new_obj
+    return {fname: walk(data, (), fname) for fname, data in json_datas.items()}
+
+def rename_duplicate_titles_global(folder):
+    """
+    folder下所有json文件，任意层级标题全局判重编号并写回
+    """
+    # 1. 读取所有json
     json_datas = {}
     for fname in os.listdir(folder):
         if not fname.endswith('.json'):
@@ -93,110 +149,24 @@ def rename_duplicate_titles_in_folder(folder):
                 continue
             json_datas[fname] = data
 
-    # --- 统计一级标题出现情况 ---
-    # 结构: {一级标题: [ (文件名, 原始标题) ]}
-    level1_titles_map = {}
-    for fname, data in json_datas.items():
-        for key in data.keys():
-            if key == "source_txt":
-                continue
-            level1_titles_map.setdefault(key, []).append(fname)
+    if not json_datas:
+        return
 
-    # 找出重复的一级标题
-    duplicate_level1_titles = {title: files for title, files in level1_titles_map.items() if len(files) > 1}
-
-    # --- 给重复的一级标题加编号 ---
-    # 记录每个文件中一级标题的重命名映射，方便二级标题处理
-    # {fname: {old_level1_title: new_level1_title}}
-    level1_rename_map = {fname: {} for fname in json_datas.keys()}
-
-    for title, files in duplicate_level1_titles.items():
-        # 对重复标题编号
-        for idx, fname in enumerate(files, start=1):
-            new_title = f"{title}({idx})"
-            level1_rename_map[fname][title] = new_title
-
-    # --- 统计二级标题重复 ---
-    # 结构: {一级标题: {二级标题: [ (文件名) ] } }
-    level2_titles_map = {}
-    # 用于存储所有文件中二级标题归属（要考虑一级标题是否重命名过）
-    for fname, data in json_datas.items():
-        rename_map = level1_rename_map.get(fname, {})
-        for level1_key, content in data.items():
-            if level1_key == "source_txt":
-                continue
-            # 一级标题可能已重命名
-            level1_key_renamed = rename_map.get(level1_key, level1_key)
-
-            subsections = content.get("subsections", {})
-            if not subsections:
-                continue
-
-            if level1_key_renamed not in level2_titles_map:
-                level2_titles_map[level1_key_renamed] = {}
-
-            for level2_key in subsections.keys():
-                level2_titles_map[level1_key_renamed].setdefault(level2_key, []).append(fname)
-
-    # 找重复的二级标题
-    duplicate_level2_titles = {}
-    for level1_key, sub_dict in level2_titles_map.items():
-        for level2_key, file_list in sub_dict.items():
-            if len(file_list) > 1:
-                duplicate_level2_titles.setdefault(level1_key, {})[level2_key] = file_list
-
-    # --- 给重复的二级标题编号 ---
-    # 记录每个文件中一级标题下二级标题的重命名映射
-    # {fname: {level1_title: {old_level2_title: new_level2_title}}}
-    level2_rename_map = {fname: {} for fname in json_datas.keys()}
-
-    for level1_key, duplicates in duplicate_level2_titles.items():
-        for level2_title, files in duplicates.items():
-            for idx, fname in enumerate(files, start=1):
-                if fname not in level2_rename_map:
-                    level2_rename_map[fname] = {}
-                if level1_key not in level2_rename_map[fname]:
-                    level2_rename_map[fname][level1_key] = {}
-                new_level2_title = f"{level2_title}({idx})"
-                level2_rename_map[fname][level1_key][level2_title] = new_level2_title
-
-    # --- 生成新的json数据，并写回文件 ---
-    for fname, data in json_datas.items():
-        rename_l1 = level1_rename_map.get(fname, {})
-        rename_l2 = level2_rename_map.get(fname, {})
-
-        new_data = {}
-        for level1_key, content in data.items():
-            if level1_key == "source_txt":
-                new_data[level1_key] = content
-                continue
-
-            # 一级标题重命名
-            new_level1_key = rename_l1.get(level1_key, level1_key)
-
-            # 复制内容
-            new_content = content.copy()
-
-            # 处理二级标题重命名
-            subsections = content.get("subsections", {})
-            if subsections:
-                new_subsections = {}
-                rename_dict = rename_l2.get(new_level1_key, {})
-                for level2_key, level2_val in subsections.items():
-                    new_level2_key = rename_dict.get(level2_key, level2_key)
-                    new_subsections[new_level2_key] = level2_val
-                new_content["subsections"] = new_subsections
-
-            new_data[new_level1_key] = new_content
-
-        # 保存回文件
+    # 2. 全局收集所有标题
+    title_occurrences = collect_all_titles_global(json_datas)
+    # 3. 生成重命名映射
+    rename_map = create_global_rename_map(title_occurrences)
+    # 4. 写回
+    new_datas = rewrite_json_global(json_datas, rename_map)
+    for fname, data in new_datas.items():
         fpath = os.path.join(folder, fname)
         try:
             with open(fpath, 'w', encoding='utf-8') as f:
-                json.dump(new_data, f, ensure_ascii=False, indent=2)
-            logging.info(f"已更新文件标题: {fpath}")
+                json.dump(data, f, ensure_ascii=False, indent=2)
+            logging.info(f"已全局编号写回文件: {fpath}")
         except Exception as e:
             logging.error(f"写文件失败 {fpath}: {e}")
+
 
 def rename_all_subfolders_in_merging(merging_dir):
     """
@@ -206,4 +176,4 @@ def rename_all_subfolders_in_merging(merging_dir):
         subfolder_path = os.path.join(merging_dir, subfolder)
         if os.path.isdir(subfolder_path):
             logging.info(f"处理子文件夹: {subfolder_path}")
-            rename_duplicate_titles_in_folder(subfolder_path)
+            rename_duplicate_titles_global(subfolder_path)

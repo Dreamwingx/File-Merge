@@ -37,6 +37,17 @@ def get_config(task_type):
             "max_tokens": 8192,
             "stream": False
         }
+    elif task_type == "heading":
+        return {
+            "system_prompt": (
+                "你是一个专业的文本目录提取助手。"
+                "请根据用户提供的文章前几页，提取文章目录部分一级标题。"
+            ),
+            "model": "deepseek-chat",
+            "temperature": 0.2,
+            "max_tokens": 4096,
+            "stream": False
+        }
     else:
         # 默认配置
         return {

@@ -53,6 +53,14 @@ def clean_summary(text: str) -> str:
     return text
 
 def process_json_file(file_path):
+    """
+    处理单个JSON文件：读取文件数据，清洗其中的summary和overall_summary字段内容，
+    若内容有修改则重新保存文件，无修改则不操作。
+    核心目标是统一摘要字段的格式，去除冗余内容或格式问题。
+
+    Args:
+        file_path (str): 待处理的JSON文件完整路径
+    """
     try:
         data = load_json_file(file_path)
     except Exception as e:
@@ -63,14 +71,14 @@ def process_json_file(file_path):
 
     for key, val in data.items():
         if isinstance(val, dict):
-            # 处理summary字段
+            # 处理summary字段，（通常是章节/子章节的摘要）
             if 'summary' in val and isinstance(val['summary'], str):
                 original = val['summary']
                 cleaned = clean_summary(original)
                 if cleaned != original:
                     val['summary'] = cleaned
                     changed = True
-            # 处理overall_summary字段
+            # 处理overall_summary字段（通常是文档的整体摘要）
             if 'overall_summary' in val and isinstance(val['overall_summary'], str):
                 original = val['overall_summary']
                 cleaned = clean_summary(original)
@@ -86,19 +94,42 @@ def process_json_file(file_path):
         except Exception as e:
             logging.error(f"保存JSON文件失败: {file_path}，错误: {e}")
 
+
 def recursive_process_folder(folder_path):
+    """
+    递归处理指定目录下Summary文件夹中的所有JSON文件
+    功能：收集Summary及其子目录中所有JSON文件，调用处理函数进行格式化
+
+    Args:
+        folder_path (str): 根目录路径，函数将从该目录查找Summary子目录
+    """
+    # 1. 定义目标文件夹路径：根目录下的Summary文件夹
+    # 拼接路径确保跨操作系统兼容性（自动处理/或\分隔符）
     summary_folder = os.path.join(folder_path, 'Summary')
+
+    # 2. 初始化列表用于存储找到的JSON文件路径
     json_files = []
 
+    # 3. 检查Summary文件夹是否存在，不存在则提示并退出
     if not os.path.exists(summary_folder):
         print(f"路径不存在: {summary_folder}")
         return
 
+    # 4. 递归遍历Summary文件夹及其所有子目录
+    # os.walk返回三元组：当前目录路径、当前目录下的子目录列表、当前目录下的文件列表
     for root, dirs, files in os.walk(summary_folder):
+        # 遍历当前目录下的所有文件
         for file in files:
+            # 筛选出JSON文件（不区分大小写，如.JSON也会被识别）
             if file.lower().endswith('.json'):
+                # 拼接JSON文件的完整路径（当前目录路径+文件名）
                 full_path = os.path.join(root, file)
+                # 将完整路径添加到列表中
                 json_files.append(full_path)
 
+    # 5. 批量处理所有收集到的JSON文件
+    # 使用tqdm显示进度条，desc设置进度条描述文字
     for file_path in tqdm(json_files, desc="JSON文件格式化"):
+        # 调用具体的JSON文件处理函数（需单独实现）
+        # 该函数负责对单个JSON文件进行格式化、校验或内容处理
         process_json_file(file_path)

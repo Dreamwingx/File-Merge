@@ -15,6 +15,7 @@ def check_module_files(parent_folder: str, config_path: str = "config.json") -> 
         
     返回True表示所有子文件夹均检查通过，False表示有子文件夹不符合要求。
     """
+    # 标题加载器，如果有配置文件使用配置文件加载标题，如果没有则使用默认标题
     module_titles = load_module_titles(config_path)
     all_passed = True
 

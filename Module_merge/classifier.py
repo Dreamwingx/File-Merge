@@ -33,18 +33,18 @@ def restructure_outline_via_llm(dir_path):
             "{all_content}"
             请严格按照以下格式和结构输出：
 
-            1. 用 Markdown 标题表示层级： 
-            - 二级标题用 ## 
-            - 三级标题用 ### 
-            2. 在每个标题下，用括号标注由"标题1"、"标题2"..组合而来，标注需要完整且确保唯一且不重复例如“4. 智能制造支撑技术（由"3.5 智能物流与仓储优化"、"3.6 能源管理与优化"、"3.2 多模态知识表示与应用"组合）”。
+            1. 用 Markdown 标题表示层级，以下为示例： 
+            - 二级标题用 ## 1 研究背景
+            - 三级标题用 ### 1.1 研究背景
+            2. 在每个标题下，用括号标注由"标题1"、"标题2"..组合而来，标注需要完整且确保唯一且不重复例如“3.1 智能制造支撑技术（由"3.5 智能物流与仓储优化"、"3.6 能源管理与优化"、"3.2 多模态知识表示与应用"组合）”。
             3. 三级标题后面用无序列表列出对应关键点，列表项每行以“- ”开头。
             4. 输出层级清晰，编号规范，方便后续自动化处理和人工阅读。
 
             请开始重新组合。
             """
-    logging.info("完整提示词：\n%s", prompt)
+    # logging.info("完整提示词：\n%s", prompt)
     response = chat(prompt, "structuring")
-    logging.info("回答结果：\n%s", response)
+    # logging.info("回答结果：\n%s", response)
     return response
 
 
@@ -69,7 +69,7 @@ def batch_process_folders(parent_dir):
     parent_dir = os.path.join(parent_dir, 'merging_files')
     subfolders = [entry for entry in os.listdir(parent_dir) if os.path.isdir(os.path.join(parent_dir, entry))]
     
-    for entry in tqdm(subfolders, desc="Processing folders"):
+    for entry in tqdm(subfolders, desc="大模型合并文件处理："):
         folder_path = os.path.join(parent_dir, entry)
         output_path = os.path.join(folder_path, 'restructured_outline.txt')
         if os.path.exists(output_path):

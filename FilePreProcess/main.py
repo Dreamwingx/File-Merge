@@ -10,7 +10,7 @@ def main():
     log_root_dir = "log"  # 日志根目录
     clean_old_logs(log_root_dir, days_to_keep=0)
 
-    input_dir = r"D:\python_workspace\LLM_apply\projects_word_files"  # Windows路径用raw string
+    input_dir = r"D:\compile\projects_word_files"  # Windows路径用raw string
     output_root = "test_projects_txt_modules"
     os.makedirs(output_root, exist_ok=True)
 

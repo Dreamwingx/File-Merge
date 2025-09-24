@@ -20,6 +20,7 @@ def process_word_file(word_path: str, output_root: str, module_config_file: str)
     读取Word文件，拆分模块，保存为txt文件。
     高鲁棒性：捕获异常，日志记录，确保目录创建。
     """
+    # 现在存在这样一个问题：函数不能正确识别word的自动编号，所以对docx文档的编号有要求，pdf转word的时候注意一下
     logging.info(f"开始处理文件: {word_path}")
 
     if not os.path.isfile(word_path):
@@ -28,6 +29,7 @@ def process_word_file(word_path: str, output_root: str, module_config_file: str)
 
     try:
         doc = Document(word_path)
+        logging.info(f"完整doc文件内容: {doc}")  # log
     except Exception as e:
         logging.error(f"读取Word文件失败: {word_path}，错误: {e}")
         return
@@ -44,8 +46,13 @@ def process_word_file(word_path: str, output_root: str, module_config_file: str)
         return
 
     full_text = "\n".join(p.text for p in doc.paragraphs)
+    # logging.info(f"完整txt文件内容: {full_text}")
+    #至此把文档内容读入txt文件
 
+    # 开始按照配置文件（模块标题）拆分模块
     modules = split_text_by_modules(full_text, load_module_titles(module_config_file))
+    # logging.info(f"保存模块内容：{modules}")
+
     if not modules:
         logging.warning(f"未检测到模块标题，原始文本长度：{len(full_text)}")
         complete_file = os.path.join(output_dir, "完整文本.txt")
