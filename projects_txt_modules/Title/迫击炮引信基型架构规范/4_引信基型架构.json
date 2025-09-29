@@ -1,0 +1,91 @@
+{
+  "4.1 PP93 式 60 毫米迫击炮近炸引信": {
+    "start_line": 1,
+    "end_line": 58,
+    "subsections": {
+      "4.1.1 功能与性能": {
+        "start_line": 2,
+        "end_line": 29
+      },
+      "4.1.2 模块组成和功能": {
+        "start_line": 30,
+        "end_line": 36
+      },
+      "4.1.3 总体结构": {
+        "start_line": 37,
+        "end_line": 39
+      },
+      "4.1.4 模块接口和基本性能": {
+        "start_line": 40,
+        "end_line": 58
+      }
+    }
+  },
+  "4.2 82 毫米速射迫击炮近炸引信": {
+    "start_line": 59,
+    "end_line": 134,
+    "subsections": {
+      "4.2.1 功能与性能": {
+        "start_line": 61,
+        "end_line": 96
+      },
+      "4.2.2 模块组成和功能": {
+        "start_line": 97,
+        "end_line": 102
+      },
+      "4.2.3 总体结构": {
+        "start_line": 103,
+        "end_line": 105
+      },
+      "4.2.4 模块接口和基本性能": {
+        "start_line": 106,
+        "end_line": 134
+      }
+    }
+  },
+  "4.3 PP89 式 60 毫米迫击炮近炸引信": {
+    "start_line": 135,
+    "end_line": 188,
+    "subsections": {
+      "4.3.1 功能与性能": {
+        "start_line": 137,
+        "end_line": 162
+      },
+      "4.3.2 模块组成和功能": {
+        "start_line": 163,
+        "end_line": 168
+      },
+      "4.3.3 总体结构": {
+        "start_line": 169,
+        "end_line": 171
+      },
+      "4.3.4 模块接口和基本性能": {
+        "start_line": 172,
+        "end_line": 188
+      }
+    }
+  },
+  "4.4 82 毫米、120 毫米迫击炮近炸引信": {
+    "start_line": 189,
+    "end_line": 258,
+    "subsections": {
+      "4.4.1 功能与性能": {
+        "start_line": 191,
+        "end_line": 227
+      },
+      "4.4.2 模块组成和功能": {
+        "start_line": 228,
+        "end_line": 234
+      },
+      "4.4.3 总体结构": {
+        "start_line": 235,
+        "end_line": 237
+      },
+      "4.4.4 模块接口和基本性能": {
+        "start_line": 238,
+        "end_line": 258
+      }
+    }
+  },
+  "source_txt": "D:\\compile\\FileMerge\\projects_txt_modules\\迫击炮引信基型架构规范\\4_引信基型架构.txt"
+}

@@ -55,7 +55,7 @@ def split_text_by_modules(text: str, module_titles: List[str]) -> Dict[str, str]
     # 将文本按行拆分，便于逐行查找模块标题
     lines = text.splitlines()
     cleaned_lines = [clean_text(line) for line in text.splitlines()]
-    # logging.info(f"切分后txt文件内容: {cleaned_lines}")
+    # logging.info(f"逐行拆分后txt文件内容: {cleaned_lines}")
 
     title_counts = defaultdict(int)
     module_positions = []
@@ -82,11 +82,21 @@ def split_text_by_modules(text: str, module_titles: List[str]) -> Dict[str, str]
                 if m:
                     _, mod_name = m.groups()
                     if re.match(rf"^(?:.*){re.escape(mod_name)}\s*$", line):
-                        title_counts[title] += 1
-                        # 只保留第二次出现的匹配项，首先跳过目录，其次跳过小标题干扰
-                        if title_counts[title] == 2:
+                        # 【移除】title_counts[title] += 1
+                        # 【移除】# 只保留第二次出现的匹配项，首先跳过目录，其次跳过小标题干扰
+                        # 【移除】if title_counts[title] == 2:
+
+                        # 【新增】检查该标题是否已在列表中
+                        found_index = next((i for i, (_, t) in enumerate(module_positions) if t == title), -1)
+
+                        if found_index != -1:
+                            # 【新增】如果已存在，更新位置为当前索引（最后一次出现）
+                            module_positions[found_index] = (idx, title)
+                        else:
+                            # 【修改】从原有的append操作调整为仅在不存在时添加，存在时则更新
                             module_positions.append((idx, title))
                         break
+
     logging.info(f"module_positions:{module_positions}")
 
 

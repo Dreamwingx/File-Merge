@@ -15,7 +15,7 @@ def sanitize_filename(name: str) -> str:
     """
     return re.sub(r'[\\/:\*\?"<>|]', '_', name)
 
-def process_word_file(word_path: str, output_root: str, module_config_file: str):
+def process_word_file(word_path: str, output_root: str, module_config_file: str, docx_title):
     """
     读取Word文件，拆分模块，保存为txt文件。
     高鲁棒性：捕获异常，日志记录，确保目录创建。
@@ -37,6 +37,9 @@ def process_word_file(word_path: str, output_root: str, module_config_file: str)
     folder_name = "Unnamed_Project"
     if doc.paragraphs and doc.paragraphs[0].text.strip():
         folder_name = clean_folder_name(doc.paragraphs[0].text.strip())
+        folder_name = folder_name.replace('\u200b', '')
+        #【增加】加入docx_title列表中
+        docx_title.append(folder_name)
 
     output_dir = os.path.join(output_root, folder_name)
     try:

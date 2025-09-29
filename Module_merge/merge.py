@@ -40,6 +40,7 @@ def generate_merge_prompt(title, source_text):
     return prompt
 
 def process_section(section_key, section_data):
+
     title = section_data['title']
     source_infos = section_data.get('source_info', [])
 
@@ -51,14 +52,17 @@ def process_section(section_key, section_data):
         if not txt_path:
             logging.warning(f"source_txt 字段为空，source_info: {src}")
             continue
+        txt_path = txt_path.replace('\u200b', '')
         segment_text = read_text_segment(txt_path, start, end)
         all_source_texts.append(segment_text)
 
     full_source_text = "\n".join(all_source_texts)
     prompt = generate_merge_prompt(title, full_source_text)
+    print(prompt)
     logging.info(f"生成的prompt内容（section_key={section_key}，title={title}）：\n{prompt}")
 
     merged_result = chat(prompt, "merging")
+    print(merged_result)
     print(f"已处理{section_key} {title}")
     return merged_result
 
@@ -84,9 +88,11 @@ def process_first_level_section(first_level_key, first_level_val):
     full_source_text = "\n".join(all_source_texts)
     prompt = generate_merge_prompt(title, full_source_text)
     logging.info(f"生成的prompt内容（一级标题Key={first_level_key}，title={title}）：\n{prompt}")
+    print(prompt)
     print(f"已处理{first_level_key} {title}")
 
     merged_result = chat(prompt, "merging")
+    print(merged_result)
     return merged_result
 
 def process_third_level_section(third_level_key, third_level_val):
@@ -144,10 +150,6 @@ def merge_by_folder(root_folder):
         dirpath = os.path.dirname(json_file_path)
         output_path = os.path.join(dirpath, 'merged.txt')
 
-        # # 如果合并文件已存在，则跳过当前处理
-        # if os.path.exists(output_path):
-        #     logging.info(f"已存在合并文件 {output_path}，跳过该模块。")
-        #     continue
         # 如果合并文件已存在，则删除已有的合并文件
         if os.path.exists(output_path):
             logging.info(f"已存在合并文件 {output_path}，将删除该文件。")
@@ -204,3 +206,5 @@ def merge_by_folder(root_folder):
             f_out.write(final_merged_text)
         logging.info(f"合并内容: {final_merged_text}")
         logging.info(f"已生成合并文件：{output_path}")
+
+

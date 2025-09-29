@@ -13,6 +13,21 @@ def load_json_file(filepath):
 def extract_and_format_content(file_path):
     data = load_json_file(file_path)
     result_lines = []
+
+    #【新增】提取source_txt路径
+    source_path = data.get("source_txt")
+    if source_path:  # 仅判断是否存在路径
+        # 标准化路径并分割为各部分
+        path_parts = os.path.normpath(source_path).split(os.sep)
+        # 直接取倒数第二部分（假设路径结构符合预期）
+        title_name = path_parts[-2]
+        logging.info(f"提取到的标题: {title_name}")
+    else:
+        title_name = ""
+        logging.info("未找到source_txt字段")
+    result_lines.append(f"文章标题：{title_name}")
+    #【新增结束】
+
     # 遍历二级标题
     for second_level_title, second_level_content in data.items():
         # 过滤确保second_level_content是字典

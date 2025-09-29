@@ -22,7 +22,7 @@ def reformat_titles(file_path, title_str, output_md_path):
     # 解析传入字符串
     match = re.match(r"(\d+)[_ ](.+)", title_str)
     if not match:
-        raise ValueError("title_str格式错误，应为类似 '1_研究背景' 或 '1 研究背景'")
+        raise ValueError("title_str格式错误，目标格式例如： '1_研究背景' 或 '1 研究背景'")
     root_num = match.group(1)
     root_title = match.group(2)
 
@@ -32,13 +32,14 @@ def reformat_titles(file_path, title_str, output_md_path):
     # 删除以```开头的行（去除前后空白判断）
     lines = [line for line in lines if not line.lstrip().startswith('```')]
 
-    # 为所有以#开头的行前加一个#
+    # 为所有以#开头的行做处理
     def add_extra_hash(line):
         if line.lstrip().startswith('#'):
             prefix_ws = re.match(r'^\s*', line).group(0)
             hashes = re.match(r'^\s*(#+)', line).group(1)
             rest = line.lstrip()[len(hashes):]
-            new_hashes = '#' + hashes
+            #【修改】原有：new_hashes = '#' + hashes
+            new_hashes = '\n' + hashes
             return prefix_ws + new_hashes + rest
         else:
             return line
@@ -161,7 +162,7 @@ def batch_reformat_titles(base_folder):
         output_docx_path = os.path.join(output_docx_folder, f"{title_str}.docx")
 
         try:
-            # 先执行标题重格式化
+            # 先执行重格式化
             reformat_titles(input_file, title_str, output_md_path)
             logging.info(f"已生成MD文件: {output_md_path}")
 

@@ -93,6 +93,7 @@ def process_word_documents(input_dir, output_root, log_root_dir="log", days_to_k
 
     # 2. 检查模块文件完整性
     step_start("检查模块文件")
+
     start = time.time()
     check_module_files(output_root, module_config_file)
     elapsed = time.time() - start
@@ -136,25 +137,25 @@ def process_word_documents(input_dir, output_root, log_root_dir="log", days_to_k
     # 7.5. structure.txt文件格式化处理
     step_start("structure.txt文件格式化处理JSON")
     start = time.time()
-    process_all_outline_files(output_root)
+    process_all_outline_files(output_root)  # 重要改动！将structure.txt直接写为merged.txt
     elapsed = time.time() - start
     step_done("structure.txt文件格式化处理JSON", elapsed)
 
-    # 8. 重组结果为json
+    # 8. 重组结果为json(暂时无用)
     step_start("结果格式化为JSON")
     start = time.time()
     batch_process_txt_json(output_root)
     elapsed = time.time() - start
     step_done("结果格式化为JSON", elapsed)
 
-    # 9. 生成索引
+    # 9. 生成索引(暂时无用)
     step_start("生成索引")
     start = time.time()
-    enrich_all_subfolders(output_root)  # 丰富了json文件索引，这一步没有特别看懂它的作用
+    enrich_all_subfolders(output_root)  # 丰富了json文件索引
     elapsed = time.time() - start
     step_done("生成索引", elapsed)
 
-    # 10. 用大模型 合并json文件
+    # 10. 用大模型 合并json文件(暂时优化)
     step_start("合并章节文件")
     start = time.time()
     merge_by_folder(output_root)

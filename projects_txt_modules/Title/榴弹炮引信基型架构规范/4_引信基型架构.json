@@ -1,0 +1,91 @@
+{
+  "4.1 155 毫米自行榴弹炮近炸引信": {
+    "start_line": 1,
+    "end_line": 71,
+    "subsections": {
+      "4.1.1 功能与性能": {
+        "start_line": 3,
+        "end_line": 40
+      },
+      "4.1.2 模块组成和功能": {
+        "start_line": 41,
+        "end_line": 46
+      },
+      "4.1.3 总体结构": {
+        "start_line": 47,
+        "end_line": 49
+      },
+      "4.1.4 模块接口和基本性能": {
+        "start_line": 50,
+        "end_line": 71
+      }
+    }
+  },
+  "4.2 122 毫米牵引榴弹炮触发引信": {
+    "start_line": 72,
+    "end_line": 141,
+    "subsections": {
+      "4.2.1 功能与性能": {
+        "start_line": 74,
+        "end_line": 110
+      },
+      "4.2.2 模块组成和功能": {
+        "start_line": 111,
+        "end_line": 116
+      },
+      "4.2.3 总体结构": {
+        "start_line": 117,
+        "end_line": 119
+      },
+      "4.2.4 模块接口和基本性能": {
+        "start_line": 120,
+        "end_line": 141
+      }
+    }
+  },
+  "4.3 152 毫米加农榴弹炮延期引信": {
+    "start_line": 142,
+    "end_line": 211,
+    "subsections": {
+      "4.3.1 功能与性能": {
+        "start_line": 144,
+        "end_line": 180
+      },
+      "4.3.2 模块组成和功能": {
+        "start_line": 181,
+        "end_line": 186
+      },
+      "4.3.3 总体结构": {
+        "start_line": 187,
+        "end_line": 189
+      },
+      "4.3.4 模块接口和基本性能": {
+        "start_line": 190,
+        "end_line": 211
+      }
+    }
+  },
+  "4.4 203 毫米重型榴弹炮复合引信": {
+    "start_line": 212,
+    "end_line": 284,
+    "subsections": {
+      "4.4.1 功能与性能": {
+        "start_line": 214,
+        "end_line": 254
+      },
+      "4.4.2 模块组成和功能": {
+        "start_line": 255,
+        "end_line": 260
+      },
+      "4.4.3 总体结构": {
+        "start_line": 261,
+        "end_line": 263
+      },
+      "4.4.4 模块接口和基本性能": {
+        "start_line": 264,
+        "end_line": 284
+      }
+    }
+  },
+  "source_txt": "D:\\compile\\FileMerge\\projects_txt_modules\\榴弹炮引信基型架构规范\\4_引信基型架构.txt"
+}

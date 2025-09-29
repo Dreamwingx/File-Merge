@@ -80,6 +80,13 @@ def fix_outline_numbering(file_path):
         else:
             logging.info(f"标题格式正确，无需修正: {file_path}")
 
+        # #【增加】重要改动！无论如何都写为merged.txt
+        # folder_path = os.path.dirname(file_path)
+        # merged_file_path = os.path.join(folder_path, "merged.txt")
+        # with open(merged_file_path, 'w', encoding='utf-8') as f:
+        #     f.writelines(lines)
+        # #【结束】
+
         return True
 
     except Exception as e:

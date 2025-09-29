@@ -146,7 +146,7 @@ def process_and_merge_all_files(folder_path, merged_filename="merged.docx"):
     ]
 
     # tqdm 包裹 file_list，即可显示进度条
-    for fname in tqdm(file_list, desc="合并进度"):
+    for fname in tqdm(file_list, desc="最终合并进度"):
         fpath = os.path.join(word_folder, fname)
 
         # 打开子文档
