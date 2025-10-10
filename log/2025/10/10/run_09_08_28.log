@@ -1,0 +1,6 @@
+[2025-10-10 09:08:29] INFO [utils.py:92 clean_old_logs()] - 日志文件清理完成，删除文件数量：2
+[2025-10-10 09:08:29] INFO [utils.py:106 clean_old_logs()] - 空目录清理完成，删除目录数量：1
+[2025-10-10 09:08:29] INFO [file_merge_pipeline.py:79 process_word_documents()] - 开始批量处理Word文档...
+[2025-10-10 09:08:29] INFO [recreate_folder.py:21 recreate_result_folder()] - 已成功创建空文件夹: D:\compile\FileMerge\folder_path
+[2025-10-10 09:08:29] INFO [file_merge_pipeline.py:57 step_done()] - 清空结果文件 完成，耗时 0.00 秒，进度 8.3%
+[2025-10-10 09:08:29] INFO [file_merge_pipeline.py:189 process_word_documents()] - 批量处理完成！

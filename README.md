@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FileMerge —— 批量 Word 文档切分、索引、摘要与合并工具
 
 简短说明  
@@ -87,3 +88,6 @@
 
 - requirements.txt（需包含 Flask, Flask-SocketIO, Flask-Login, Flask-Bcrypt 等依赖）  
 - users.json 示例（含至少一个管理员账户）  
+=======
+# file-merge
+>>>>>>> ad1dc006ac546130af8aa0a0ff5d040089a7e636

@@ -2,6 +2,7 @@ import logging
 import os
 import time
 
+from FilePreProcess.recreate_folder import recreate_result_folder
 from TxtoWord.format_check import correct_and_convert_numbered_paragraphs
 from FilePreProcess.generate_json import generate_first_level_titles_json
 from SummaryExtract.batch_summary_extract import batch_process_json_dir
@@ -77,6 +78,13 @@ def process_word_documents(input_dir, output_root, log_root_dir="log", days_to_k
 
     logging.info("开始批量处理Word文档...")
 
+    # # 0. 删除可能存在的结果文件夹，避免结果影响下一次运行
+    # step_start("清空结果文件")
+    # start = time.time()
+    # recreate_result_folder(output_root)
+    # elapsed = time.time() - start
+    # step_done("清空结果文件", elapsed)
+
     #0.5 读取目录生成json文件，如果读取失败则使用默认配置
     step_start("生成标题json文件")
     start = time.time()
@@ -141,26 +149,26 @@ def process_word_documents(input_dir, output_root, log_root_dir="log", days_to_k
     elapsed = time.time() - start
     step_done("structure.txt文件格式化处理JSON", elapsed)
 
-    # 8. 重组结果为json(暂时无用)
-    step_start("结果格式化为JSON")
-    start = time.time()
-    batch_process_txt_json(output_root)
-    elapsed = time.time() - start
-    step_done("结果格式化为JSON", elapsed)
-
-    # 9. 生成索引(暂时无用)
-    step_start("生成索引")
-    start = time.time()
-    enrich_all_subfolders(output_root)  # 丰富了json文件索引
-    elapsed = time.time() - start
-    step_done("生成索引", elapsed)
-
-    # 10. 用大模型 合并json文件(暂时优化)
-    step_start("合并章节文件")
-    start = time.time()
-    merge_by_folder(output_root)
-    elapsed = time.time() - start
-    step_done("合并章节文件", elapsed)
+    # # 8. 重组结果为json(暂时无用)
+    # step_start("结果格式化为JSON")
+    # start = time.time()
+    # batch_process_txt_json(output_root)
+    # elapsed = time.time() - start
+    # step_done("结果格式化为JSON", elapsed)
+    #
+    # # 9. 生成索引(暂时无用)
+    # step_start("生成索引")
+    # start = time.time()
+    # enrich_all_subfolders(output_root)  # 丰富了json文件索引
+    # elapsed = time.time() - start
+    # step_done("生成索引", elapsed)
+    #
+    # # 10. 用大模型 合并json文件(暂时优化)
+    # step_start("合并章节文件")
+    # start = time.time()
+    # merge_by_folder(output_root)
+    # elapsed = time.time() - start
+    # step_done("合并章节文件", elapsed)
 
     # 11. 合并所有的merged.txt文件, 测试用无实意
     step_start("合并所有文件")
